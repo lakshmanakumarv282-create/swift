@@ -23,7 +23,7 @@ func processMeasurements(_ measurements: [GearMeasurement]) async -> [String] {
         for await result in group {
             results.append(result)
         }
-        return results.sorted { $0.0 < $1.0 }.map(\.1)
+        return results.sorted { $0.0 < $1.0 }.map { $0.1 }
     }
 }
 
