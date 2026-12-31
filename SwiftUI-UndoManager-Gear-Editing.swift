@@ -1,17 +1,17 @@
 import SwiftUI
 
-struct EditableGear: Identifiable {
-    let id: UUID
-    var name: String
+@MainActor
+final class GearEditorModel: ObservableObject {
+    @Published var name = "Mirrorless Camera"
 }
 
 struct GearEditorView: View {
-    @State private var gear = EditableGear(id: UUID(), name: "Mirrorless Camera")
+    @StateObject private var model = GearEditorModel()
     @Environment(\.undoManager) private var undoManager
 
     var body: some View {
         VStack(spacing: 20) {
-            Text(gear.name)
+            Text(model.name)
 
             HStack {
                 Button("Rename") {
@@ -33,12 +33,12 @@ struct GearEditorView: View {
     }
 
     private func updateName(_ newName: String) {
-        let previousName = gear.name
-        undoManager?.registerUndo(withTarget: self) { target in
-            target.gear.name = previousName
+        let previousName = model.name
+        undoManager?.registerUndo(withTarget: model) { target in
+            target.name = previousName
         }
         undoManager?.setActionName("Rename Gear")
-        gear.name = newName
+        model.name = newName
     }
 }
 
